@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EJE Clothing – The Blood Civilization Wear Jesus</title>
+<meta name="description" content="EJE Clothing is a Christian clothing brand. First drop: military wear tees, dedicated to soldiers in service.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --crimson:#A3151B;
+  --oxblood:#4A0B0F;
+  --bone:#F2EBDD;
+  --display:"Anton","Impact","Arial Narrow",sans-serif;
+  --mono:"Space Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--mono);font-size:1rem;line-height:1.6;background:var(--bone);color:var(--oxblood)}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* hero: split screen */
+.hero{position:relative;min-height:100svh;background:linear-gradient(90deg,var(--crimson) 50%,var(--bone) 50%);overflow:hidden}
+.bar{position:absolute;top:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr;padding:1.25rem clamp(1rem,4vw,3rem);z-index:2;font-weight:700}
+.bar .l{color:var(--bone)}
+.bar .brand-logo{display:block;width:clamp(6rem,14vw,9.5rem);height:auto;clip-path:inset(6% 0 0)}
+.bar .r{color:var(--crimson);text-align:right}
+.bar a{text-decoration:none}
+.mark{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-family:var(--display);font-size:min(54vw,58vh);line-height:1;letter-spacing:.02em;white-space:nowrap;user-select:none}
+.mark span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.mark .a{position:relative;visibility:hidden;left:auto;top:auto;transform:none}
+.mark .m1{color:var(--bone);clip-path:inset(0 50% 0 0)}
+.mark .m2{color:var(--crimson);clip-path:inset(0 0 0 50%)}
+.hero-cross{position:absolute;left:87%;top:46%;width:clamp(2rem,7vw,5rem);height:clamp(4rem,14vw,9rem);transform:translate(-50%,-50%);color:var(--oxblood);opacity:.2;z-index:0}
+.hero-cross::before,.hero-cross::after{content:"";position:absolute;background:currentColor}
+.hero-cross::before{width:24%;height:100%;left:38%;top:0}
+.hero-cross::after{width:100%;height:20%;left:0;top:30%}
+.mark{z-index:1}
+.hero-verse{position:absolute;left:87%;top:calc(46% + clamp(4rem,11vw,7rem));transform:translateX(-50%);width:min(25vw,19rem);color:var(--oxblood);font-size:clamp(.48rem,1vw,.65rem);font-weight:700;line-height:1.35;text-align:center;z-index:1}
+.hero-verse cite{display:block;margin-top:.35rem;font-style:normal;letter-spacing:.08em}
+.slogan{position:absolute;bottom:6.5rem;left:0;right:0;display:grid;grid-template-columns:1fr 1fr;padding:0 clamp(1rem,4vw,3rem);font-weight:700;font-size:clamp(.8rem,2.6vw,1.15rem);z-index:2}
+.slogan .l{color:var(--bone)}
+.slogan .r{position:absolute;left:87%;top:0;transform:translateX(-50%);color:var(--crimson);text-align:center;white-space:nowrap}
+.enter{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);z-index:2;padding:1rem 2rem;border-radius:999px;background:var(--oxblood);color:var(--bone);text-decoration:none;font-weight:700;letter-spacing:.12em;white-space:nowrap}
+.enter:hover{background:#000}
+
+/* menu overlay */
+#menu{position:fixed;inset:0;z-index:10;background:var(--oxblood);color:var(--bone);display:none;flex-direction:column;justify-content:center;padding:2rem clamp(1.5rem,8vw,6rem)}
+#menu.open{display:flex}
+#menu a{font-family:var(--display);font-size:clamp(2.5rem,9vw,5rem);line-height:1.15;text-decoration:none;text-transform:uppercase}
+#menu a:hover{color:var(--crimson)}
+#close{position:absolute;top:1.25rem;right:clamp(1rem,4vw,3rem);font-weight:700}
+
+/* account signup */
+#account-dialog{width:min(92vw,30rem);max-height:90vh;margin:auto;padding:clamp(1.5rem,5vw,3rem);border:2px solid var(--oxblood);background:var(--bone);color:var(--oxblood)}
+#account-dialog::backdrop{background:rgba(20,5,7,.78)}
+.account-close{position:absolute;top:1rem;right:1rem;padding:.25rem .5rem;font-weight:700}
+#account-dialog h2{padding-right:2rem;font-family:var(--display);font-size:clamp(2rem,7vw,3rem);font-weight:400;line-height:1;text-transform:uppercase}
+#account-dialog .account-intro{margin:.75rem 0 1.5rem}
+.account-form{display:grid;gap:.8rem}
+.account-form label{font-size:.8rem;font-weight:700}
+.account-form input{width:100%;margin-top:.25rem;padding:.75rem;font:inherit;border:1px solid var(--oxblood);background:transparent;color:inherit}
+.account-submit{padding:.85rem 1rem;background:var(--crimson);color:var(--bone);font-weight:700;letter-spacing:.06em}
+.account-submit:hover{background:var(--oxblood)}
+.account-submit:disabled{opacity:.65;cursor:wait}
+#account-status{min-height:1.5em;margin-top:.5rem;font-size:.85rem}
+.account-switch{margin-top:1rem;text-align:center;font-size:.85rem}
+.account-switch button{text-decoration:underline;text-underline-offset:3px}
+
+/* sections */
+.head{padding:clamp(3rem,7vw,5rem) clamp(1rem,4vw,3rem) 2rem}
+.head h2{font-family:var(--display);font-weight:400;font-size:clamp(2.5rem,8vw,6rem);line-height:1;text-transform:uppercase}
+.head p{max-width:34rem;margin-top:1rem}
+
+/* slogan strip */
+.strip{background:var(--oxblood);color:var(--bone);overflow:hidden;white-space:nowrap;padding:.9rem 0;font-weight:700;letter-spacing:.12em}
+.strip .track{display:inline-flex;animation:slide 28s linear infinite}
+.strip span{padding-right:1.5rem}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.strip .track{animation:none}}
+
+/* product grid */
+.grid{display:grid;grid-template-columns:1fr 1fr}
+.cell{position:relative;padding:clamp(1.5rem,4vw,3rem) clamp(1rem,3vw,2.5rem);display:flex;flex-direction:column;gap:1rem}
+.cell:nth-child(4n+1),.cell:nth-child(4n+4){background:var(--crimson);color:var(--bone)}
+.cell:nth-child(4n+2),.cell:nth-child(4n+3){background:var(--bone);color:var(--oxblood)}
+.cell::before{content:"";position:absolute;inset:12px;pointer-events:none;background:
+ linear-gradient(currentColor,currentColor) top left/18px 2px no-repeat,
+ linear-gradient(currentColor,currentColor) top left/2px 18px no-repeat,
+ linear-gradient(currentColor,currentColor) top right/18px 2px no-repeat,
+ linear-gradient(currentColor,currentColor) top right/2px 18px no-repeat,
+ linear-gradient(currentColor,currentColor) bottom left/18px 2px no-repeat,
+ linear-gradient(currentColor,currentColor) bottom left/2px 18px no-repeat,
+ linear-gradient(currentColor,currentColor) bottom right/18px 2px no-repeat,
+ linear-gradient(currentColor,currentColor) bottom right/2px 18px no-repeat}
+.ph{aspect-ratio:4/5;display:grid;place-items:center;border:1px dashed currentColor;font-size:.8rem;text-align:center;padding:.5rem}
+.ph img{width:100%;height:100%;object-fit:cover}
+.cell h3{font-size:.95rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;text-align:center}
+.cell .tag{text-align:center;font-size:.85rem}
+.cell .price{text-align:center;font-weight:700}
+.catalog-photo{width:100%;aspect-ratio:4/5;object-fit:contain;object-position:center top;display:block}
+.catalog-photo:hover{filter:contrast(1.04)}
+.drop-gate{margin:0 clamp(1rem,4vw,3rem) 3rem;background:var(--oxblood);color:var(--bone);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.drop-gate img{width:100%;height:100%;max-height:34rem;object-fit:contain;object-position:center top}
+.drop-gate-copy{padding:clamp(1.5rem,5vw,4rem)}
+.drop-gate-copy p{margin:1rem 0 1.5rem}
+.drop-gate-copy button,.drop-toolbar button{padding:.9rem 1.3rem;background:var(--crimson);color:var(--bone);font-weight:700;letter-spacing:.08em}
+.drop-gate-copy button:hover,.drop-toolbar button:hover{background:#000}
+.drop-content[hidden]{display:none}
+.drop-toolbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0 clamp(1rem,4vw,3rem) 1rem}
+.drop-toolbar h3{font-family:var(--display);font-size:clamp(1.7rem,4vw,3rem);font-weight:400;text-transform:uppercase}
+.wd{min-height:clamp(14rem,40vw,22rem);justify-content:flex-end;text-decoration:none}
+.cell.wd-military{background-color:#354b36;background-image:linear-gradient(to top,rgba(0,0,0,.78),rgba(30,55,34,.3)),url("pictures/military-drop-background.jpeg");background-size:cover;background-position:center;color:var(--bone)}
+.grid .cell.wd-spiritual{background:#A3151B;color:var(--bone)}
+.grid .cell.wd-kiddies{background:#F2D46B;color:#3B2A00}
+.grid .cell.wd-motivational{background:#171717;color:var(--bone)}
+.wd h3{font-family:var(--display);font-weight:400;font-size:clamp(2rem,8vw,4.5rem);line-height:1;letter-spacing:.01em;text-align:left}
+.wd p{text-align:left;max-width:22rem;font-size:.9rem}
+.wd .tag{text-align:left;font-weight:700}
+a.wd:hover{filter:brightness(1.08)}
+@media(max-width:640px){
+  .drop-gate{grid-template-columns:1fr}
+  .drop-gate img{max-height:28rem}
+  .drop-toolbar{align-items:flex-start;flex-direction:column}
+}
+
+/* dedication banner (full-width photo) */
+.ded{position:relative;min-height:80vh;display:flex;align-items:flex-end;background:var(--oxblood);color:var(--bone);padding:clamp(3rem,8vw,6rem) clamp(1rem,4vw,3rem);overflow:hidden}
+.ded .bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.ded::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(74,11,15,.92),rgba(74,11,15,.15))}
+.ded .in{position:relative;z-index:1}
+.ded h2{font-family:var(--display);font-weight:400;font-size:clamp(2.5rem,9vw,7rem);line-height:.95;text-transform:uppercase;max-width:14ch}
+.ded p{max-width:36rem;margin-top:1.5rem}
+
+/* waitlist */
+.list{padding:clamp(3rem,7vw,5rem) clamp(1rem,4vw,3rem)}
+.list h2{font-family:var(--display);font-weight:400;font-size:clamp(2.5rem,8vw,6rem);line-height:1;text-transform:uppercase}
+.list p{max-width:32rem;margin:1rem 0 1.5rem}
+.list form{display:flex;flex-wrap:wrap;gap:.75rem;max-width:36rem}
+.list label{position:absolute;left:-9999px}
+.list input{flex:1 1 14rem;padding:.9rem 1rem;font:inherit;border:2px solid var(--oxblood);background:transparent;color:inherit}
+.list button{padding:.9rem 1.6rem;background:var(--crimson);color:var(--bone);font-weight:700;letter-spacing:.08em}
+.list button:hover{background:var(--oxblood)}
+#thanks{margin-top:1rem;min-height:1.6rem;font-weight:700}
+
+/* footer */
+footer{background:var(--oxblood);color:var(--bone);padding:3rem clamp(1rem,4vw,3rem) 1.5rem}
+.fcols{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:2.5rem}
+.fcols h4{font-size:.8rem;letter-spacing:.15em;font-weight:400;opacity:.7;margin-bottom:.75rem}
+.fcols a{display:block;text-decoration:none;padding:.15rem 0}
+.fcols a:hover{text-decoration:underline}
+.fine{border-top:1px solid rgba(242,235,221,.3);padding-top:1rem;font-size:.85rem;opacity:.8}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="bar">
+    <a class="l" href="#top" aria-label="EJE Clothing home"><img class="brand-logo" src="pictures/eje-wordmark.png" alt="EJE Clothing"></a>
+    <button class="r" id="open" aria-expanded="false" aria-controls="menu">MENU</button>
+  </div>
+  <div class="hero-cross" aria-hidden="true"></div>
+  <p class="hero-verse">And they overcame him by the blood of the Lamb, and by the word of their testimony.<cite>REVELATION 12:11</cite></p>
+  <div class="mark" aria-hidden="true">
+    <span class="a">EJE</span>
+    <span class="m1">EJE</span>
+    <span class="m2">EJE</span>
+  </div>
+  <h1 class="slogan">
+    <span class="l">THE BLOOD CIVILIZATION</span>
+    <span class="r">WEAR JESUS</span>
+  </h1>
+  <a class="enter" href="#collection">SEE THE FIRST DROP</a>
+</header>
+
+<div class="strip" aria-hidden="true"><div class="track"><span>THE BLOOD CIVILIZATION ✦</span><span>WEAR JESUS ✦</span><span>THE BLOOD CIVILIZATION ✦</span><span>WEAR JESUS ✦</span><span>THE BLOOD CIVILIZATION ✦</span><span>WEAR JESUS ✦</span><span>THE BLOOD CIVILIZATION ✦</span><span>WEAR JESUS ✦</span><span>THE BLOOD CIVILIZATION ✦</span><span>WEAR JESUS ✦</span><span>THE BLOOD CIVILIZATION ✦</span><span>WEAR JESUS ✦</span></div></div>
+
+<nav id="menu" aria-label="Main">
+  <button id="close">CLOSE</button>
+  <a href="#wardrobes">Wardrobes</a>
+  <a href="#collection">Military</a>
+  <a href="#dedication">Dedication</a>
+  <a href="#waitlist">Join the list</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+  <section id="wardrobes">
+    <div class="head">
+      <h2>Four wardrobes</h2>
+      <p>One message, worn four ways. Military opens first.</p>
+    </div>
+    <div class="grid">
+      <a class="cell wd wd-military" href="#collection">
+        <p class="tag">[FIRST DROP]</p>
+        <h3>Military</h3>
+        <p>Tees dedicated to soldiers in service.</p>
+      </a>
+      <div class="cell wd wd-spiritual">
+        <p class="tag">[COMING SOON]</p>
+        <h3>Spiritual</h3>
+        <p>Faith pieces for everyday wear.</p>
+      </div>
+      <div class="cell wd wd-kiddies">
+        <p class="tag">[COMING SOON]</p>
+        <h3>Kiddies</h3>
+        <p>The same message, in little sizes.</p>
+      </div>
+      <div class="cell wd wd-motivational">
+        <p class="tag">[COMING SOON]</p>
+        <h3>Motivational</h3>
+        <p>Words to keep you going.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="collection">
+    <div class="head">
+      <h2>Military wardrobe</h2>
+      <p>The first drop: plain tees, made in small runs. Prices and sizes will appear here when the drop opens.</p>
+    </div>
+    <div class="drop-gate" id="drop-gate">
+      <img src="pictures/WhatsApp%20Image%202026-11-30%20at%202.06.22%20PM%20(1).jpeg" alt="Model wearing an olive EJE military T-shirt">
+      <div class="drop-gate-copy">
+        <h3>THE MILITARY DROP</h3>
+        <p>10 designs. One collection. Tap below to explore the full drop.</p>
+        <button type="button" id="view-drop">VIEW THE DROP</button>
+      </div>
+    </div>
+    <div class="drop-content" id="drop-content" hidden>
+      <div class="drop-toolbar" id="drop-toolbar">
+        <h3>10 designs / first drop</h3>
+        <button type="button" id="back-to-drop">BACK TO MILITARY DROP</button>
+      </div>
+      <div class="grid" id="product-grid" aria-label="Military wear collection"></div>
+    </div>
+  </section>
+
+  <section class="ded" id="dedication">
+    <div class="bg" role="img" aria-label="Soldiers in service"></div>
+    <div class="in">
+      <h2>For soldiers in service</h2>
+      <p>The first EJE drop is dedicated to the men and women who serve. Wear it as a thank-you, and as a reminder to pray for them.</p>
+    </div>
+  </section>
+
+  <section class="list" id="waitlist">
+    <h2>Be first to wear it</h2>
+    <p>Join the list and we’ll email you when the drop opens.</p>
+    <form id="list-form" action="https://formspree.io/f/mrpqwady" method="POST">
+      <label for="email">Email address</label>
+      <input id="email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+      <button type="submit">JOIN THE LIST</button>
+    </form>
+    <p id="thanks" role="status"></p>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="fcols">
+    <div>
+      <h4>NAVIGATE</h4>
+      <a href="#top">Home</a>
+      <a href="#wardrobes">Wardrobes</a>
+      <a href="#collection">Military</a>
+      <a href="#waitlist">Join the list</a>
+    </div>
+    <div>
+      <h4>CONTACT</h4>
+      <a href="mailto:hello@example.com">hello@example.com</a>
+      <a href="#">Instagram</a>
+      <a href="#">WhatsApp</a>
+    </div>
+  </div>
+  <p class="fine">© 2026 EJE Clothing. All rights reserved.</p>
+</footer>
+
+<dialog id="account-dialog" aria-labelledby="account-title">
+  <button type="button" class="account-close" id="account-close" aria-label="Close signup">CLOSE</button>
+  <h2 id="account-title">Create your account</h2>
+  <p class="account-intro" id="account-intro">Sign up to hear about new drops and manage your EJE account.</p>
+  <form class="account-form" id="account-form">
+    <label class="account-name-field" for="account-first-name">First name
+      <input id="account-first-name" name="first_name" type="text" autocomplete="given-name" required>
+    </label>
+    <label class="account-name-field" for="account-last-name">Last name
+      <input id="account-last-name" name="last_name" type="text" autocomplete="family-name" required>
+    </label>
+    <label for="account-email">Email address
+      <input id="account-email" name="email" type="email" autocomplete="email" required>
+    </label>
+    <label for="account-password">Password
+      <input id="account-password" name="password" type="password" autocomplete="new-password" minlength="6" required>
+    </label>
+    <button class="account-submit" id="account-submit" type="submit">CREATE ACCOUNT</button>
+  </form>
+  <p id="account-status" role="status" aria-live="polite"></p>
+  <p class="account-switch"><span id="account-switch-text">Already have an account?</span> <button type="button" id="account-mode-toggle">Sign in</button></p>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var menu = document.getElementById('menu'), openBtn = document.getElementById('open');
+function setMenu(on){ menu.classList.toggle('open', on); openBtn.setAttribute('aria-expanded', on); }
+openBtn.addEventListener('click', function(){ setMenu(true); });
+document.getElementById('close').addEventListener('click', function(){ setMenu(false); });
+menu.addEventListener('click', function(e){ if (e.target.tagName === 'A') setMenu(false); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setMenu(false); });
+
+var accountDialog = document.getElementById('account-dialog');
+var accountForm = document.getElementById('account-form');
+var accountStatus = document.getElementById('account-status');
+var accountSubmit = document.getElementById('account-submit');
+var accountMode = 'signup';
+var supabaseClient = window.supabase ? window.supabase.createClient(
+  'https://ywkwowehbucbnmzprbrp.supabase.co',
+  'sb_publishable_7K4IYhg7nbVgKPARrKkzSQ_M8PrIMri'
+) : null;
+
+function setAccountMode(mode){
+  accountMode = mode;
+  var signingUp = mode === 'signup';
+  document.getElementById('account-title').textContent = signingUp ? 'Create your account' : 'Welcome back';
+  document.getElementById('account-intro').textContent = signingUp
+    ? 'Sign up to hear about new drops and manage your EJE account.'
+    : 'Sign in to your EJE account.';
+  document.querySelectorAll('.account-name-field').forEach(function(field){
+    field.hidden = !signingUp;
+    field.querySelector('input').required = signingUp;
+  });
+  document.getElementById('account-password').autocomplete = signingUp ? 'new-password' : 'current-password';
+  accountSubmit.textContent = signingUp ? 'CREATE ACCOUNT' : 'SIGN IN';
+  document.getElementById('account-switch-text').textContent = signingUp ? 'Already have an account?' : 'New to EJE?';
+  document.getElementById('account-mode-toggle').textContent = signingUp ? 'Sign in' : 'Create an account';
+  accountStatus.textContent = '';
+}
+
+document.getElementById('account-mode-toggle').addEventListener('click', function(){
+  setAccountMode(accountMode === 'signup' ? 'signin' : 'signup');
+});
+document.getElementById('account-close').addEventListener('click', function(){
+  accountDialog.close();
+  sessionStorage.setItem('eje-account-prompt-dismissed', 'true');
+});
+accountDialog.addEventListener('cancel', function(){
+  sessionStorage.setItem('eje-account-prompt-dismissed', 'true');
+});
+accountDialog.addEventListener('click', function(event){
+  if (event.target === accountDialog) {
+    accountDialog.close();
+    sessionStorage.setItem('eje-account-prompt-dismissed', 'true');
+  }
+});
+accountForm.addEventListener('submit', async function(event){
+  event.preventDefault();
+  if (!supabaseClient) {
+    accountStatus.textContent = 'Account service is unavailable right now. Please try again later.';
+    return;
+  }
+
+  accountSubmit.disabled = true;
+  accountStatus.textContent = accountMode === 'signup' ? 'Creating your account…' : 'Signing you in…';
+  var email = document.getElementById('account-email').value.trim();
+  var password = document.getElementById('account-password').value;
+  var firstName = document.getElementById('account-first-name').value.trim();
+  var lastName = document.getElementById('account-last-name').value.trim();
+
+  try {
+    var result;
+    if (accountMode === 'signup') {
+      result = await supabaseClient.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+          data: {
+            first_name: firstName,
+            last_name: lastName
+          }
+        }
+      });
+    } else {
+      result = await supabaseClient.auth.signInWithPassword({email: email, password: password});
+    }
+
+    if (result.error) throw result.error;
+    var notificationSent = true;
+    if (accountMode === 'signup') {
+      try {
+        var notificationResponse = await fetch('https://formspree.io/f/mrpqwady', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+          body: JSON.stringify({
+            _subject: 'New EJE customer account signup',
+            submission_type: 'Customer account signup',
+            first_name: firstName,
+            last_name: lastName,
+            email: email
+          })
+        });
+        notificationSent = notificationResponse.ok;
+        if (!notificationSent) {
+          console.error('Formspree account notification failed with status:', notificationResponse.status);
+        }
+      } catch (notificationError) {
+        notificationSent = false;
+        console.error('Unable to send the account notification to Formspree:', notificationError);
+      }
+    }
+
+    if (accountMode === 'signup' && !result.data.session) {
+      accountStatus.textContent = notificationSent
+        ? 'Check your email for a confirmation link to finish creating your account.'
+        : 'Your signup was received, but EJE could not be notified. Please check your email for the confirmation link.';
+    } else {
+      accountStatus.textContent = accountMode === 'signup'
+        ? (notificationSent ? 'Your account is ready. Welcome to EJE!' : 'Your account is ready, but EJE could not be notified.')
+        : 'You’re signed in.';
+      sessionStorage.setItem('eje-account-prompt-dismissed', 'true');
+      window.setTimeout(function(){ accountDialog.close(); }, 1200);
+    }
+    accountForm.reset();
+  } catch (error) {
+    accountStatus.textContent = error.message || 'We could not complete that request. Please try again.';
+  } finally {
+    accountSubmit.disabled = false;
+  }
+});
+
+if (supabaseClient) {
+  supabaseClient.auth.getSession().then(function(result){
+    if (result.error) {
+      console.error('Unable to check account session:', result.error.message);
+    }
+    if (!result.data.session && !sessionStorage.getItem('eje-account-prompt-dismissed')) {
+      accountDialog.showModal();
+    }
+  }).catch(function(error){
+    console.error('Unable to initialize account session:', error);
+    if (!sessionStorage.getItem('eje-account-prompt-dismissed')) accountDialog.showModal();
+  });
+} else if (!sessionStorage.getItem('eje-account-prompt-dismissed')) {
+  accountDialog.showModal();
+  accountStatus.textContent = 'Account service could not load. Please try again later.';
+}
+
+document.getElementById('list-form').addEventListener('submit', async function(e){
+  e.preventDefault();
+  var form = this;
+  var status = document.getElementById('thanks');
+  var submitButton = form.querySelector('button[type="submit"]');
+  status.textContent = 'Submitting…';
+  submitButton.disabled = true;
+
+  try {
+    var response = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: {Accept: 'application/json'}
+    });
+    var result = await response.json();
+
+    if (!response.ok || (result.errors && result.errors.length)) {
+      var details = result.errors ? result.errors.map(function(error){ return error.message; }).join(' ') : '';
+      throw new Error(details || 'Signup could not be submitted. Please try again.');
+    }
+
+    status.textContent = 'Thanks for signing up. We’ll be in touch when the drop opens.';
+    form.reset();
+  } catch (error) {
+    status.textContent = error.message || 'Unable to submit your signup. Please check your connection and try again.';
+  } finally {
+    submitButton.disabled = false;
+  }
+});
+
+var productFiles = [
+  'WhatsApp Image 2026-11-30 at 2.06.22 PM (1).jpeg',
+  'WhatsApp Image 2026-11-30 at 2.06.22 PM (2).jpeg',
+  'WhatsApp Image 2026-11-30 at 2.06.22 PM.jpeg',
+  'WhatsApp Image 2026-11-30 at 2.06.23 PM (1).jpeg',
+  'WhatsApp Image 2026-11-30 at 2.06.23 PM (2).jpeg',
+  'WhatsApp Image 2026-11-30 at 2.06.23 PM (3).jpeg',
+  'WhatsApp Image 2026-11-30 at 2.06.23 PM.jpeg',
+  'WhatsApp Image 2026-11-30 at 2.06.24 PM (1).jpeg',
+  'WhatsApp Image 2026-11-30 at 2.06.24 PM (2).jpeg',
+  'WhatsApp Image 2026-11-30 at 2.06.24 PM (3).jpeg'
+];
+
+var productGrid = document.getElementById('product-grid');
+var dropGate = document.getElementById('drop-gate');
+var dropContent = document.getElementById('drop-content');
+document.getElementById('view-drop').addEventListener('click', function(){
+  dropGate.hidden = true;
+  dropContent.hidden = false;
+  document.getElementById('drop-toolbar').scrollIntoView({behavior:'smooth', block:'start'});
+});
+document.getElementById('back-to-drop').addEventListener('click', function(){
+  dropContent.hidden = true;
+  dropGate.hidden = false;
+  dropGate.scrollIntoView({behavior:'smooth', block:'center'});
+});
+productFiles.forEach(function(fileName, index){
+  var article = document.createElement('article');
+  article.className = 'cell';
+
+  var image = document.createElement('img');
+  image.className = 'catalog-photo';
+  image.src = 'pictures/' + encodeURI(fileName);
+  image.alt = 'EJE Military Tee design ' + (index + 1);
+  image.loading = 'lazy';
+
+  var title = document.createElement('h3');
+  title.textContent = 'EJE Military Tee';
+
+  var tag = document.createElement('p');
+  tag.className = 'tag';
+  tag.textContent = '[DESIGN ' + String(index + 1).padStart(2, '0') + ']';
+
+  var price = document.createElement('p');
+  price.className = 'price';
+  price.textContent = 'Coming soon';
+
+  article.appendChild(image);
+  article.appendChild(title);
+  article.appendChild(tag);
+  article.appendChild(price);
+  productGrid.appendChild(article);
+});
+</script>
+</body>
+</html>
